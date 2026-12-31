@@ -1,0 +1,28 @@
+# Arquivos do Studio e do Rojo
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+*.rbxlx.lock
+*.rbxm
+*.rbxmx
+*.rbxmk.lock
+
+# Modelos 3D pesados gerados localmente (os .obj pequenos vão versionados)
+assets/meshes/*.fbx
+assets/meshes/*.blend
+assets/meshes/*.blend1
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor
+.vscode/settings.json
+.idea/
