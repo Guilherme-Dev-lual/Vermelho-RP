@@ -27,14 +27,17 @@ Projeto de roleplay (RP) brasileiro para Roblox. O jogador vive uma vida normal 
 
 ## Jeito mais rápido: abrir o arquivo pronto
 
-O jogo já vem montado em **`Vermelho-RP.rbxlx`** (194 KB), na pasta `artifacts`.
-Baixe, dê dois cliques e ele abre no Studio com todos os scripts no lugar —
-sem instalar Rojo nem nada.
+O jogo já vem montado em **`Vermelho-RP.rbxlx`** (194 KB), na **raiz deste
+repositório**. Baixe, dê dois cliques e ele abre no Studio com todos os scripts
+no lugar — sem instalar Rojo nem nada.
+
+Link direto para baixar:
+<https://github.com/Guilherme-Dev-lual/Vermelho-RP/raw/main/Vermelho-RP.rbxlx>
 
 Antes de apertar Play, ligue o save: **Home → Game Settings → Security →
 Enable Studio Access to API Services**.
 
-O guia passo a passo com imagens está em `artifacts/guia-instalacao-vermelho-rp.pdf`.
+O guia passo a passo com imagens é o PDF que acompanha esta entrega no chat.
 
 ## Rodar pelo Rojo (para editar o código)
 
