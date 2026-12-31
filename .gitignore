@@ -1,6 +1,8 @@
 # Arquivos do Studio e do Rojo
+# Places locais (o de distribuição, Vermelho-RP.rbxlx, é versionado de propósito)
+/place-local.rbxl
 *.rbxl
-*.rbxlx
+!Vermelho-RP.rbxlx
 *.rbxl.lock
 *.rbxlx.lock
 *.rbxm

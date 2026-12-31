@@ -25,9 +25,20 @@ Projeto de roleplay (RP) brasileiro para Roblox. O jogador vive uma vida normal 
 4. **Entender o código** → [`docs/04-arquitetura.md`](docs/04-arquitetura.md)
 5. **Testar no Studio** → [`docs/05-plano-de-testes.md`](docs/05-plano-de-testes.md)
 
-## Rodar no Roblox Studio
+## Jeito mais rápido: abrir o arquivo pronto
 
-O projeto sincroniza pelo **Rojo**: a pasta `src/` vira as instâncias do Studio.
+O jogo já vem montado em **`Vermelho-RP.rbxlx`** (194 KB), na pasta `artifacts`.
+Baixe, dê dois cliques e ele abre no Studio com todos os scripts no lugar —
+sem instalar Rojo nem nada.
+
+Antes de apertar Play, ligue o save: **Home → Game Settings → Security →
+Enable Studio Access to API Services**.
+
+O guia passo a passo com imagens está em `artifacts/guia-instalacao-vermelho-rp.pdf`.
+
+## Rodar pelo Rojo (para editar o código)
+
+O projeto também sincroniza pelo **Rojo**: a pasta `src/` vira as instâncias do Studio.
 
 ```bash
 git clone https://github.com/Guilherme-Dev-lual/Vermelho-RP.git
@@ -53,11 +64,27 @@ Para o `DataStore` funcionar no Studio: **Game Settings** → **Security** → l
 
 ## Verificar o código
 
+Duas camadas, e as duas rodam sem o Studio:
+
 ```bash
+# 1. sintaxe de verdade: compila cada script no runtime oficial do Luau
+curl -sL -o /tmp/Luau.Web.js \
+  https://github.com/luau-lang/luau/releases/download/0.751/Luau.Web.js
+node scripts/build/tests/check_syntax.js
+
+# 2. regras do projeto (blocos, wait() proibido, cliente no servidor)
 python scripts/build/check_luau.py
+
+# 3. a lógica dos sistemas, com stub das APIs do Roblox
+node scripts/build/tests/run_luau.js scripts/build/tests/test_dataconfig.lua
+node scripts/build/tests/run_luau.js scripts/build/tests/test_services.lua
 ```
 
-Sai com código 1 se achar erro. Verifica balanceamento de blocos, `wait()` proibido, `while true` sem yield, código de cliente vazando para o servidor.
+O `check_syntax.js` é o que importa para "vai abrir no Studio ou não": ele compila
+no mesmo compilador que o Roblox usa. O `check_luau.py` é heurístico e pega coisa
+que compila mas quebra na execução.
+
+Resultado atual: **22 arquivos, 0 erro** · **2 suítes de teste passando**.
 
 ## Gerar as malhas
 
